@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostivo | استضافة سيرفرات ماينكرافت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b14;--p1:#0c1424;--p2:#111c32;--line:#1d2c4a;--cy:#22e4ff;--cy2:#0a9fb8;--am:#ffb02e;--text:#eaf2ff;--mut:#8ea3c7;--ok:#3dff8b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',Arial,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(ellipse 80% 50% at 50% -10%,#0f3a5c 0%,transparent 70%),
+ linear-gradient(rgba(34,228,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.04) 1px,transparent 1px);
+ background-size:100% 100%,44px 44px,44px 44px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(6,11,20,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px}
+.logo i{width:30px;height:30px;background:var(--cy);display:grid;place-items:center;color:#000;font-style:normal;font-size:18px;border-radius:7px;transform:rotate(-8deg)}
+.links{display:flex;gap:28px;font-weight:600;color:var(--mut)}
+.links a:hover{color:var(--cy)}
+.btn{display:inline-block;padding:12px 28px;border-radius:10px;font-weight:900;font-family:inherit;font-size:16px;border:2px solid var(--cy);cursor:pointer;transition:.15s}
+.btn.main{background:var(--cy);color:#00131a;box-shadow:0 0 30px rgba(34,228,255,.35)}
+.btn.main:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(34,228,255,.55)}
+.btn.ghost{background:transparent;color:var(--cy)}
+.btn.ghost:hover{background:rgba(34,228,255,.1)}
+
+/* hero */
+.hero{padding:80px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid var(--line);background:var(--p1);border-radius:99px;font-size:14px;color:var(--mut);margin-bottom:22px}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+h1{font-size:clamp(34px,6vw,62px);font-weight:900;line-height:1.25;margin-bottom:20px}
+h1 span{background:linear-gradient(90deg,var(--cy),var(--am));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,2.5vw,20px);color:var(--mut);max-width:520px;margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.term{background:#050810;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(34,228,255,.12);direction:ltr}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--p2);border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mut)}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:10px}
+#log{padding:18px;height:270px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.9;text-align:left}
+#log div{white-space:nowrap}
+.g{color:var(--ok)}.c{color:var(--cy)}.a{color:var(--am)}.m{color:#5b6f94}
+.cur::after{content:"▌";color:var(--cy);animation:pl 1s infinite}
+
+/* stats */
+.stats{padding:10px 0 60px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:26px 16px;text-align:center}
+.st b{display:block;font-size:clamp(26px,4vw,40px);font-weight:900;color:var(--cy)}
+.st span{color:var(--mut);font-size:15px}
+
+/* sections */
+section{padding:70px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 46px}
+.head h2{font-size:clamp(26px,4.5vw,40px);font-weight:900;margin-bottom:10px}
+.head p{color:var(--mut)}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fc{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:28px;transition:.2s}
+.fc:hover{border-color:var(--cy);transform:translateY(-5px);box-shadow:0 14px 40px rgba(34,228,255,.1)}
+.fc .ic{width:54px;height:54px;border-radius:14px;background:rgba(34,228,255,.1);border:1px solid rgba(34,228,255,.25);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.fc h3{font-size:20px;margin-bottom:6px}
+.fc p{color:var(--mut);font-size:15px}
+
+/* plans */
+.plans-bg{background:linear-gradient(var(--p1),var(--bg))}
+.tg{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:40px;font-weight:600;color:var(--mut)}
+.sw{width:62px;height:32px;background:var(--p2);border:2px solid var(--cy);border-radius:99px;position:relative;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--cy);transition:.2s}
+.sw.on::after{right:34px}
+.save{background:var(--am);color:#000;font-size:13px;font-weight:900;padding:2px 10px;border-radius:99px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.pc{background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:30px 22px;display:flex;flex-direction:column;position:relative}
+.pc.pop{border:2px solid var(--cy);background:linear-gradient(var(--p2),var(--p1));box-shadow:0 0 50px rgba(34,228,255,.2);transform:translateY(-10px)}
+.pop-t{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--cy);color:#000;font-weight:900;font-size:13px;padding:3px 16px;border-radius:99px;white-space:nowrap}
+.pc h3{font-size:22px}
+.ram{color:var(--am);font-weight:900;font-size:15px;margin-bottom:14px}
+.price{font-size:44px;font-weight:900;line-height:1.1}
+.price small{font-size:15px;color:var(--mut);font-weight:600}
+.pc ul{list-style:none;margin:20px 0 26px;flex:1}
+.pc li{padding:7px 0;border-bottom:1px dashed var(--line);color:var(--mut);font-size:15px}
+.pc li::before{content:"✔";color:var(--ok);margin-left:8px}
+.pc .btn{text-align:center}
+
+/* steps */
+.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:30px;position:relative}
+.sc em{position:absolute;top:-18px;right:24px;width:40px;height:40px;border-radius:50%;background:var(--cy);color:#000;font-style:normal;font-weight:900;font-size:20px;display:grid;place-items:center}
+.sc h3{margin:8px 0 6px;font-size:20px}
+.sc p{color:var(--mut);font-size:15px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--p1);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:0 22px}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--cy);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details[open]{border-color:var(--cy)}
+details p{padding:0 0 18px;color:var(--mut)}
+
+/* final cta */
+.fin{margin:30px 0 70px;padding:60px 30px;text-align:center;border-radius:22px;border:1px solid var(--cy);
+ background:radial-gradient(ellipse at 50% 0%,rgba(34,228,255,.25),var(--p1) 70%)}
+.fin h2{font-size:clamp(26px,5vw,44px);font-weight:900;margin-bottom:10px}
+.fin p{color:var(--mut);margin-bottom:28px}
+
+footer{border-top:1px solid var(--line);padding:50px 0 28px;background:var(--p1)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+footer h4{margin-bottom:12px}
+footer a{display:block;color:var(--mut);padding:3px 0}
+footer a:hover{color:var(--cy)}
+footer p{color:var(--mut);font-size:15px;max-width:300px;margin-top:10px}
+.copy{text-align:center;color:var(--mut);font-size:14px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.pg{grid-template-columns:repeat(2,1fr)}.pc.pop{transform:none}.fg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.links{display:none}.sg{grid-template-columns:repeat(2,1fr)}.fg,.pg,.sp{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.hero{padding-top:50px}.sp{gap:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#top" class="logo"><i>H</i>Hostivo</a>
+  <div class="links"><a href="#features">المميزات</a><a href="#plans">الباقات</a><a href="#start">كيف تبدأ</a><a href="#faq">الأسئلة</a></div>
+  <a href="#plans" class="btn main">ابدأ الآن</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="badge"><b></b> كل السيرفرات شغالة الحين</div>
+    <h1>استضافة ماينكرافت <span>بسرعة خرافية</span></h1>
+    <p class="lead">سيرفرك يشتغل خلال ثواني، على أجهزة قوية وحماية ضد الهجمات ودعم عربي على مدار الساعة. بدون لاق وبدون وجع راس.</p>
+    <div class="cta"><a href="#plans" class="btn main">شوف الباقات</a><a href="#start" class="btn ghost">كيف تبدأ؟</a></div>
+  </div>
+  <div class="term">
+    <div class="tbar"><i></i><i></i><i></i><span>hostivo-console</span></div>
+    <div id="log"></div>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap"><div class="sg">
+  <div class="st"><b>99.9%</b><span>وقت التشغيل</span></div>
+  <div class="st"><b>&lt;60s</b><span>تفعيل السيرفر</span></div>
+  <div class="st"><b>24/7</b><span>دعم فني</span></div>
+  <div class="st"><b>NVMe</b><span>تخزين فائق السرعة</span></div>
+</div></div></div>
+
+<section id="features"><div class="wrap">
+  <div class="head"><h2>ليش Hostivo؟</h2><p>كل اللي تحتاجه لسيرفر ثابت وسريع في مكان واحد.</p></div>
+  <div class="fg">
+    <div class="fc"><div class="ic">⚡</div><h3>تفعيل فوري</h3><p>تدفع وسيرفرك جاهز خلال أقل من دقيقة، بدون انتظار.</p></div>
+    <div class="fc"><div class="ic">🛡️</div><h3>حماية DDoS</h3><p>حماية قوية تحمي سيرفرك ولاعبينك من الهجمات.</p></div>
+    <div class="fc"><div class="ic">💾</div><h3>تخزين NVMe</h3><p>تحميل عوالم وبلقنات أسرع بكثير من التخزين العادي.</p></div>
+    <div class="fc"><div class="ic">🎛️</div><h3>لوحة تحكم سهلة</h3><p>كونسول وملفات وبلقنات وإعدادات من مكان واحد وحتى من الجوال.</p></div>
+    <div class="fc"><div class="ic">🔄</div><h3>نسخ احتياطي تلقائي</h3><p>نحفظ عالمك بشكل دوري، وترجعه بضغطة وحدة.</p></div>
+    <div class="fc"><div class="ic">💬</div><h3>دعم عربي</h3><p>فريق يرد عليك بسرعة على ديسكورد والتذاكر.</p></div>
+  </div>
+</div></section>
+
+<section class="plans-bg" id="plans"><div class="wrap">
+  <div class="head"><h2>اختر باقتك</h2><p>أسعار واضحة بدون رسوم مخفية. تقدر ترقّي باقتك في أي وقت.</p></div>
+  <div class="tg"><span>شهري</span><div class="sw" id="sw" role="switch" aria-checked="false" tabindex="0" aria-label="تبديل بين شهري وسنوي"></div><span>سنوي</span><span class="save">وفّر 20%</span></div>
+  <div class="pg">
+    <div class="pc"><h3>Dirt</h3><div class="ram">2 GB RAM</div><div class="price">$<span class="pr" data-m="3">3</span><small> /شهر</small></div>
+      <ul><li>حتى 20 لاعب</li><li>10 GB تخزين NVMe</li><li>حماية DDoS</li><li>نسخ احتياطي يومي</li></ul><a href="#" class="btn ghost">اطلب الآن</a></div>
+    <div class="pc"><h3>Stone</h3><div class="ram">4 GB RAM</div><div class="price">$<span class="pr" data-m="6">6</span><small> /شهر</small></div>
+      <ul><li>حتى 50 لاعب</li><li>25 GB تخزين NVMe</li><li>حماية DDoS</li><li>دعم البلقنات والمودات</li></ul><a href="#" class="btn ghost">اطلب الآن</a></div>
+    <div class="pc pop"><span class="pop-t">الأكثر طلباً</span><h3>Iron</h3><div class="ram">8 GB RAM</div><div class="price">$<span class="pr" data-m="11">11</span><small> /شهر</small></div>
+      <ul><li>حتى 120 لاعب</li><li>60 GB تخزين NVMe</li><li>حماية DDoS متقدمة</li><li>دومين فرعي مجاني</li><li>أولوية بالدعم</li></ul><a href="#" class="btn main">اطلب الآن</a></div>
+    <div class="pc"><h3>Diamond</h3><div class="ram">16 GB RAM</div><div class="price">$<span class="pr" data-m="20">20</span><small> /شهر</small></div>
+      <ul><li>لاعبين غير محدود</li><li>120 GB تخزين NVMe</li><li>حماية DDoS متقدمة</li><li>IP مخصص</li><li>دعم VIP</li></ul><a href="#" class="btn ghost">اطلب الآن</a></div>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="head"><h2>ابدأ في 3 خطوات</h2><p>من الطلب لين يدخل أول لاعب.</p></div>
+  <div class="sp">
+    <div class="sc"><em>1</em><h3>اختر الباقة</h3><p>حدد الرام المناسب لعدد لاعبينك ونوع السيرفر.</p></div>
+    <div class="sc"><em>2</em><h3>ادفع وفعّل</h3><p>بعد الدفع يتجهز سيرفرك تلقائياً خلال ثواني.</p></div>
+    <div class="sc"><em>3</em><h3>شغّل وادعُ أصحابك</h3><p>ادخل لوحة التحكم، ركّب اللي تبي، وشارك الـ IP.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><h2>أسئلة شائعة</h2></div>
+  <div class="faq">
+    <details><summary>كم يستغرق تفعيل السيرفر؟</summary><p>التفعيل تلقائي، وعادةً يكون السيرفر جاهز خلال أقل من دقيقة بعد الدفع.</p></details>
+    <details><summary>هل أقدر أركّب بلقنات ومودات؟</summary><p>أكيد، تدعم الباقات Spigot وPaper وForge وFabric وغيرها، وتقدر ترفع الملفات من لوحة التحكم.</p></details>
+    <details><summary>هل أقدر أغيّر الباقة لاحقاً؟</summary><p>نعم، تقدر ترقّي باقتك في أي وقت بدون ما تخسر ملفاتك.</p></details>
+    <details><summary>كيف أتواصل مع الدعم؟</summary><p>عن طريق سيرفر الديسكورد أو نظام التذاكر، والفريق متواجد على مدار الساعة.</p></details>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="fin">
+  <h2>جاهز تشغّل سيرفرك؟</h2>
+  <p>انضم لمئات أصحاب السيرفرات اللي اختاروا Hostivo.</p>
+  <a href="#plans" class="btn main">ابدأ الآن</a>
+</div></div>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a href="#top" class="logo"><i>H</i>Hostivo</a><p>استضافة سيرفرات ماينكرافت بسرعة وثبات ودعم عربي.</p></div>
+    <div><h4>الموقع</h4><a href="#features">المميزات</a><a href="#plans">الباقات</a><a href="#faq">الأسئلة</a></div>
+    <div><h4>الدعم</h4><a href="#">ديسكورد</a><a href="#">تذكرة دعم</a><a href="#">حالة الخدمة</a></div>
+    <div><h4>قانوني</h4><a href="#">شروط الخدمة</a><a href="#">سياسة الخصوصية</a></div>
+  </div>
+  <div class="copy">© 2026 Hostivo. جميع الحقوق محفوظة. غير تابع لـ Mojang أو Microsoft.</div>
+</div></footer>
+
+<script>
+  // تبديل شهري / سنوي
+  var sw = document.getElementById('sw'), yearly = false;
+  function setPrices(){
+    document.querySelectorAll('.pr').forEach(function(e){
+      var m = parseFloat(e.dataset.m);
+      e.textContent = yearly ? (m*0.8).toFixed(2).replace('.00','') : m;
+    });
+    document.querySelectorAll('.price small').forEach(function(s){ s.textContent = ' /شهر'; });
+    sw.classList.toggle('on', yearly);
+    sw.setAttribute('aria-checked', yearly);
+  }
+  function toggle(){ yearly = !yearly; setPrices(); }
+  sw.addEventListener('click', toggle);
+  sw.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+
+  // الكونسول المتحرك
+  var lines = [
+    '<span class="m">[12:00:01]</span> <span class="c">[Hostivo]</span> Creating your server...',
+    '<span class="m">[12:00:02]</span> <span class="c">[Hostivo]</span> Allocating 8GB RAM... <span class="g">OK</span>',
+    '<span class="m">[12:00:03]</span> <span class="c">[Hostivo]</span> NVMe storage mounted... <span class="g">OK</span>',
+    '<span class="m">[12:00:04]</span> <span class="c">[Hostivo]</span> DDoS protection... <span class="g">ACTIVE</span>',
+    '<span class="m">[12:00:06]</span> Starting Minecraft server 1.21',
+    '<span class="m">[12:00:09]</span> Done <span class="a">(3.2s)</span>! Server is <span class="g">ONLINE</span> ✔',
+    '<span class="m">[12:00:12]</span> <span class="g">Steve</span> joined the game'
+  ];
+  var log = document.getElementById('log'), i = 0;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(){
+    if(i >= lines.length){ setTimeout(function(){ log.innerHTML=''; i=0; step(); }, 3500); return; }
+    var d = document.createElement('div'); d.innerHTML = lines[i++]; log.appendChild(d);
+    setTimeout(step, 750);
+  }
+  if(still){ log.innerHTML = lines.map(function(l){return '<div>'+l+'</div>';}).join(''); } else { step(); }
+</script>
+</body>
+</html>
